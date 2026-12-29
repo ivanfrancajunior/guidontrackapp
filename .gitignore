@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+.env
+.env.*
+!.env.example
+local.db
+local.db-*
+*.local
+coverage/
+tests/.tmp/
+.DS_Store
+Thumbs.db

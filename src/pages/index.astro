@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { TrackerApp } from "@/components/TrackerApp";
+import { getAllCards } from "@/lib/cards";
+import { getClient } from "@/lib/db";
+import { hojeSP } from "@/lib/prazo";
+import type { CardsPorStatus } from "@/lib/types";
+
+let dados: CardsPorStatus = { em_andamento: [], concluido: [], arquivado: [] };
+let erroBanco: string | null = null;
+try {
+  dados = await getAllCards(getClient());
+} catch (erro) {
+  console.error("[index] erro ao carregar cartões:", erro);
+  erroBanco = "Não foi possível carregar os cartões. Verifique a conexão com o banco.";
+}
+const hoje = hojeSP();
+---
+
+<BaseLayout title="Área de Clientes">
+  <div class="mb-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Guidon Rodas</p>
+    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      Área de Clientes
+    </h1>
+    <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+      Rodas de clientes na loja: o que está em andamento e o que já está pronto esperando
+      retirada, do mais antigo para o mais novo, com o prazo de 90 dias à vista.
+    </p>
+  </div>
+
+  {
+    erroBanco ? (
+      <p
+        role="alert"
+        class="rounded-xl border border-danger/25 bg-danger-soft px-4 py-3 text-sm text-danger"
+      >
+        {erroBanco}
+      </p>
+    ) : (
+      <TrackerApp
+        client:load
+        initial={{ em_andamento: dados.em_andamento, concluido: dados.concluido }}
+        hoje={hoje}
+      />
+    )
+  }
+</BaseLayout>

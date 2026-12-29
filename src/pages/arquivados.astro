@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ArquivadosApp } from "@/components/ArquivadosApp";
+import { getAllCards } from "@/lib/cards";
+import { getClient } from "@/lib/db";
+import type { Card } from "@/lib/types";
+
+let arquivados: Card[] = [];
+let erroBanco: string | null = null;
+try {
+  const dados = await getAllCards(getClient());
+  arquivados = dados.arquivado;
+} catch (erro) {
+  console.error("[arquivados] erro ao carregar cartões:", erro);
+  erroBanco = "Não foi possível carregar os cartões. Verifique a conexão com o banco.";
+}
+---
+
+<BaseLayout title="Arquivados">
+  <div class="mb-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Guidon Rodas</p>
+    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Arquivados</h1>
+    <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+      Cartões que saíram do quadro. Abra um cartão para ver os detalhes ou desarquivar — ele volta
+      para Concluídos ou Em andamento.
+    </p>
+  </div>
+
+  {
+    erroBanco ? (
+      <p
+        role="alert"
+        class="rounded-xl border border-danger/25 bg-danger-soft px-4 py-3 text-sm text-danger"
+      >
+        {erroBanco}
+      </p>
+    ) : (
+      <ArquivadosApp client:load initial={arquivados} />
+    )
+  }
+</BaseLayout>
