@@ -1,0 +1,66 @@
+---
+import "@fontsource-variable/inter";
+import interLatinFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+
+import logo from "../assets/logo-guidon-72.png";
+import { LoginForm } from "@/components/LoginForm";
+import {
+  COOKIE_SESSAO,
+  getAuthConfig,
+  sanitizarDestino,
+  verificarTokenSessao,
+} from "@/lib/auth";
+
+const config = getAuthConfig();
+const next = sanitizarDestino(Astro.url.searchParams.get("next"));
+if (config && (await verificarTokenSessao(Astro.cookies.get(COOKIE_SESSAO)?.value, config.segredo))) {
+  return Astro.redirect(next);
+}
+
+const logoSrc = typeof logo === "string" ? logo : logo.src;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Entrar · Área de Clientes · Guidon Rodas</title>
+    <meta name="description" content="Acesso restrito à equipe da Guidon Rodas." />
+    <meta name="theme-color" content="#f3f0e6" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link
+      rel="preload"
+      href={interLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="icon" type="image/png" href={logoSrc} />
+  </head>
+  <body class="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-10">
+    <main class="w-full max-w-sm">
+      <div class="mb-6 flex flex-col items-center text-center">
+        <img
+          src={logoSrc}
+          alt="Guidon Rodas"
+          width="56"
+          height="56"
+          class="h-14 w-14 rounded-[6px] object-cover shadow-sm"
+        />
+        <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+          Guidon Rodas
+        </p>
+        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-ink">Área de Clientes</h1>
+        <p class="mt-1 text-sm text-muted">Acesso restrito à equipe da loja.</p>
+      </div>
+
+      <div class="anim-enter rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+        <LoginForm client:load next={next} configurado={Boolean(config)} />
+      </div>
+
+      <p class="mt-6 text-center text-xs text-muted">Desenvolvido por Ivan · vibecoded with love</p>
+    </main>
+  </body>
+</html>

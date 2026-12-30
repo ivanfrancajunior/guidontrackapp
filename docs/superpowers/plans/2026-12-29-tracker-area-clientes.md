@@ -16,8 +16,8 @@
 - Datas visíveis e digitadas em `DD-MM-YYYY` (máscara `dd-mm-aaaa`); banco guarda `YYYY-MM-DD`; fuso America/Sao_Paulo.
 - Obrigatórios no cartão: cliente, telefone, serviço, ≥ 1 O.E. Concluir exige data de finalização válida + ≥ 1 foto (servidor valida).
 - 90 dias a partir de `data_finalizacao`: 0–30 ok, 31–89 atenção, ≥ 90 vencido. Nada automático.
-- Segredos apenas no servidor (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`); nunca `PUBLIC_*`. Sem login nesta fase; escritas só via `/api`.
-- Fora do escopo: CSV, login, notificações, preço, OE completa, produção, rodas da casa, Trello/MCP, jurídico.
+- Segredos apenas no servidor (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`); nunca `PUBLIC_*`. Sem login na Fase 1; escritas só via `/api`. (Fase 2: PIN único da loja via middleware, ver `docs/superpowers/specs/2026-12-30-acesso-pin-design.md`.)
+- Fora do escopo: login multiusuário, notificações, preço, OE completa, produção, rodas da casa, jurídico.
 - Sem Vercel. Deploy no Netlify.
 
 ## Review Focus

@@ -20,9 +20,8 @@ apenas a Área de Clientes; não substitui a OE em papel nem a planilha de proje
 
 ## Não-objetivos (fora da Fase 1)
 
-Importador CSV (próximas rodadas — será construído à parte), login, notificações/WhatsApp
-automático, preço/sinal/saldo, OE completa, etapas de produção, rodas da casa/estoque,
-Trello/MCP, parte jurídica.
+Login multiusuário, notificações/WhatsApp automático, preço/sinal/saldo, OE completa, etapas de
+produção, rodas da casa/estoque, parte jurídica.
 
 ## Anti-objetivos (seria falha se…)
 
@@ -40,10 +39,11 @@ Trello/MCP, parte jurídica.
 - **Banco:** Turso via `@libsql/client`. Segredos só no servidor (`TURSO_DATABASE_URL`,
   `TURSO_AUTH_TOKEN` nas variáveis de ambiente do Netlify, nunca em `PUBLIC_*`). Sem essas
   variáveis, dev usa o arquivo local `file:local.db`.
-- **Sem login agora**; toda escrita passa por rotas `/api` (login entra depois como middleware).
+- **Sem login na Fase 1**; toda escrita passa por rotas `/api` (o PIN único da loja entrou na
+  Fase 2 — ver `2026-12-30-acesso-pin-design.md`).
 - **Datas visíveis e digitadas em `DD-MM-YYYY`** (ex.: `28-12-2026`), com máscara `dd-mm-aaaa`.
   Internamente (banco, ordenação, cálculo) guarda-se `YYYY-MM-DD`. Fuso America/Sao_Paulo.
-- Sem CSV: cadastro manual.
+- Cadastro manual no app.
 - Deploy no Netlify; nada de Vercel.
 
 ## Abordagens consideradas
@@ -52,7 +52,7 @@ Trello/MCP, parte jurídica.
 |---|---|---|
 | Unidade do cartão | **Cartão = cliente, com 1..N O.E.s ligadas** | Cartão por OE (2 serviços = 2 cartões) — rejeitada pelo usuário. Cartão por roda — rejeitada ("cliente é o produto"). Quantidade de rodas não é campo de decisão. |
 | Fotos | **BLOB no Turso**, redimensionada no navegador | Cloudinary (mais um cadastro/segredo), Netlify Blobs (prende ao runtime), Supabase (mais um serviço). |
-| Autenticação | **Sem login**; escritas centralizadas em `/api` | PIN (dispensado); login agora (usuário já viu que será necessário depois). |
+| Autenticação | **Sem login na Fase 1**; escritas centralizadas em `/api` | Login multiusuário (fora). Na Fase 2 entrou um PIN único da loja via middleware (ver spec 2026-12-30). |
 | Adapter | **Duplo Netlify (em deploy) / Node standalone (local)** | Só Node (Netlify não serve SSR); só Netlify (ruim de rodar local). |
 | Aparência | **Tokens e componentes do `guidonappv2`** | Visual novo — rejeitado; usuário quer apps da loja parecidos. |
 
