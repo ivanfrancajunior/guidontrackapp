@@ -121,6 +121,10 @@ docs/superpowers/                    design, plano e skills do superpowers
    turso db tokens create guidon-tracker       # TURSO_AUTH_TOKEN
    ```
 
+   Coloque os dois valores no `.env` da raiz e rode `npm run db:migrate` para criar as
+   tabelas no Turso (o script valida o token e mostra as tabelas criadas). O mesmo comando é
+   executado no build da Netlify, então as migrações também rodam no deploy.
+
 2. No Netlify (Site configuration → Environment variables), cadastre as variáveis com escopo
    **Builds + Functions** — nunca com prefixo `PUBLIC_`:
    - `TURSO_DATABASE_URL`
