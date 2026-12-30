@@ -11,8 +11,8 @@ let erroBanco: string | null = null;
 try {
   dados = await getAllCards(getClient());
 } catch (erro) {
-  console.error("[index] erro ao carregar cartões:", erro);
-  erroBanco = "Não foi possível carregar os cartões. Verifique a conexão com o banco.";
+  console.error("[index] erro ao carregar serviços:", erro);
+  erroBanco = "Não foi possível carregar os serviços. Verifique a conexão com o banco.";
 }
 const hoje = hojeSP();
 ---

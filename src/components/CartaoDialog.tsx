@@ -42,7 +42,7 @@ type Painel = 'detalhe' | 'editar' | 'concluir' | 'retirada' | 'arquivar';
 export type AcaoInicial = 'detalhe' | 'concluir';
 
 const NOMES_HISTORICO: Record<string, string> = {
-  criado: 'Cartão criado',
+  criado: 'Serviço criado',
   concluido: 'Concluído',
   retirada_parcial: 'Retirada parcial',
   arquivado: 'Arquivado',
@@ -79,7 +79,7 @@ export function CartaoDialog({
     try {
       const res = await fetch(`/api/cards/${cardId}`);
       const dados = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(dados?.error ?? 'Não foi possível carregar o cartão.');
+      if (!res.ok) throw new Error(dados?.error ?? 'Não foi possível carregar o serviço.');
       setCard(dados.card as Card);
     } catch (err) {
       setErro(mensagemErro(err));
@@ -187,7 +187,7 @@ export function CartaoDialog({
   async function aoReabrir() {
     if (
       !window.confirm(
-        `Reabrir o cartão de ${card?.cliente ?? ''}? A data de finalização será limpa e o cartão volta para Em andamento.`,
+        `Reabrir o serviço de ${card?.cliente ?? ''}? A data de finalização será limpa e o serviço volta para Em andamento.`,
       )
     ) {
       return;
@@ -201,7 +201,7 @@ export function CartaoDialog({
     if (atualizado) onClose();
   }
 
-  const titulo = painel === 'editar' ? 'Editar cartão' : (card?.cliente ?? 'Cartão');
+  const titulo = painel === 'editar' ? 'Editar serviço' : (card?.cliente ?? 'Serviço');
   const subtitulo = card ? card.oes.map((oe) => `O.E. ${oe}`).join(' · ') : undefined;
 
   return (
@@ -216,10 +216,10 @@ export function CartaoDialog({
       ) : null}
 
       {carregando ? (
-        <p className="py-10 text-center text-sm text-muted">Carregando cartão…</p>
+        <p className="py-10 text-center text-sm text-muted">Carregando serviço…</p>
       ) : !card ? (
         <div className="flex flex-col items-center gap-3 py-10 text-center">
-          <p className="text-sm text-muted">Não foi possível abrir este cartão.</p>
+          <p className="text-sm text-muted">Não foi possível abrir este serviço.</p>
           <Button variant="outline" onClick={onClose}>
             Fechar
           </Button>
@@ -348,7 +348,7 @@ function DetalheCartao({
           <div className="overflow-hidden rounded-xl border border-line bg-paper">
             <img
               src={`/api/fotos/${card.fotos[0].id}`}
-              alt={`Foto principal do cartão de ${card.cliente}`}
+              alt={`Foto principal do serviço de ${card.cliente}`}
               className="mx-auto max-h-[300px] w-full object-contain"
             />
           </div>
@@ -358,7 +358,7 @@ function DetalheCartao({
             <div key={foto.id} className="relative">
               <img
                 src={`/api/fotos/${foto.id}`}
-                alt={`Foto ${indice + 1} do cartão de ${card.cliente}`}
+                alt={`Foto ${indice + 1} do serviço de ${card.cliente}`}
                 className="h-16 w-16 rounded-lg border border-line object-cover"
               />
               <button
@@ -392,8 +392,8 @@ function DetalheCartao({
         </div>
         <p className="text-xs leading-relaxed text-muted">
           {card.fotos.length === 0
-            ? 'A primeira foto é obrigatória para concluir o cartão.'
-            : 'A primeira foto é a principal do cartão.'}
+            ? 'A primeira foto é obrigatória para concluir o serviço.'
+            : 'A primeira foto é a principal do serviço.'}
         </p>
       </section>
 
@@ -493,7 +493,7 @@ function DetalheCartao({
             onSubmit={aoConcluir}
             className="flex flex-col gap-3 rounded-xl border border-line bg-paper/70 p-4"
           >
-            <p className="text-sm font-semibold text-ink">Concluir cartão</p>
+            <p className="text-sm font-semibold text-ink">Concluir serviço</p>
             {card.fotos.length === 0 ? (
               <p className="rounded-lg border border-warn/25 bg-warn-soft px-3 py-2 text-[13px] text-warn">
                 Adicione pelo menos uma foto acima antes de concluir.
@@ -539,7 +539,7 @@ function DetalheCartao({
             <Field
               label="Nota (opcional)"
               htmlFor="nota-retirada"
-              hint="Só registra no histórico. O cartão continua na loja até a retirada total."
+              hint="Só registra no histórico. O serviço continua na loja até a retirada total."
             >
               <Input
                 id="nota-retirada"
@@ -569,11 +569,11 @@ function DetalheCartao({
             onSubmit={aoArquivar}
             className="flex flex-col gap-3 rounded-xl border border-line bg-paper/70 p-4"
           >
-            <p className="text-sm font-semibold text-ink">Arquivar cartão</p>
+            <p className="text-sm font-semibold text-ink">Arquivar serviço</p>
             <Field
               label="Motivo (opcional)"
               htmlFor="motivo-arquivo"
-              hint="O cartão sai do quadro e vai para Arquivados. Dá para desarquivar depois."
+              hint="O serviço sai do quadro e vai para Arquivados. Dá para desarquivar depois."
             >
               <Input
                 id="motivo-arquivo"
@@ -585,7 +585,7 @@ function DetalheCartao({
             </Field>
             <div className="flex flex-wrap gap-2">
               <Button type="submit" disabled={enviando}>
-                {enviando ? 'Arquivando…' : 'Arquivar cartão'}
+                {enviando ? 'Arquivando…' : 'Arquivar serviço'}
               </Button>
               <Button
                 variant="ghost"
@@ -600,7 +600,7 @@ function DetalheCartao({
       </section>
 
       {/* Dados */}
-      <section aria-label="Dados do cartão">
+      <section aria-label="Dados do serviço">
         <dl className="grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
           {campos.map((campo) => (
             <div key={campo.rotulo} className={cn(campo.rotulo === 'Observação' || campo.rotulo === 'Itens / descrição' ? 'sm:col-span-2' : '')}>

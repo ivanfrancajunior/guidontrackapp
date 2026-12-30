@@ -11,8 +11,8 @@ try {
   const dados = await getAllCards(getClient());
   arquivados = dados.arquivado;
 } catch (erro) {
-  console.error("[arquivados] erro ao carregar cartões:", erro);
-  erroBanco = "Não foi possível carregar os cartões. Verifique a conexão com o banco.";
+  console.error("[arquivados] erro ao carregar serviços:", erro);
+  erroBanco = "Não foi possível carregar os serviços. Verifique a conexão com o banco.";
 }
 ---
 
@@ -21,7 +21,7 @@ try {
     <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Guidon Rodas</p>
     <h1 class="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Arquivados</h1>
     <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
-      Cartões que saíram do quadro. Abra um cartão para ver os detalhes ou desarquivar — ele volta
+      Serviços que saíram do quadro. Abra um serviço para ver os detalhes ou desarquivar — ele volta
       para Concluídos ou Em andamento.
     </p>
   </div>

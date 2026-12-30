@@ -47,7 +47,7 @@ export function ArquivadosApp({ initial }: { initial: Card[] }) {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por cliente, telefone ou O.E."
-          aria-label="Buscar cartões arquivados"
+          aria-label="Buscar serviços arquivados"
           className="pl-9"
           autoComplete="off"
         />
@@ -65,8 +65,8 @@ export function ArquivadosApp({ initial }: { initial: Card[] }) {
       {filtrados.length === 0 ? (
         <p className="rounded-xl border border-dashed border-line bg-surface/60 px-4 py-10 text-center text-sm text-muted">
           {cards.length === 0
-            ? 'Nenhum cartão arquivado.'
-            : 'Nenhum cartão arquivado encontrado para essa busca.'}
+            ? 'Nenhum serviço arquivado.'
+            : 'Nenhum serviço arquivado encontrado para essa busca.'}
         </p>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -81,7 +81,7 @@ export function ArquivadosApp({ initial }: { initial: Card[] }) {
                   {card.fotos[0] ? (
                     <img
                       src={`/api/fotos/${card.fotos[0].id}`}
-                      alt={`Foto do cartão de ${card.cliente}`}
+                      alt={`Foto do serviço de ${card.cliente}`}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />

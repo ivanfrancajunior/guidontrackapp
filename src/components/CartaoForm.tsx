@@ -69,7 +69,7 @@ export function CartaoForm({
         body: JSON.stringify(payload),
       });
       const dados = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(dados?.error ?? 'Não foi possível salvar o cartão.');
+      if (!res.ok) throw new Error(dados?.error ?? 'Não foi possível salvar o serviço.');
       onSaved(dados.card as Card);
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Erro inesperado ao salvar.');
@@ -219,7 +219,7 @@ export function CartaoForm({
           Cancelar
         </Button>
         <Button type="submit" disabled={enviando}>
-          {enviando ? 'Salvando…' : card ? 'Salvar alterações' : 'Criar cartão'}
+          {enviando ? 'Salvando…' : card ? 'Salvar alterações' : 'Criar serviço'}
         </Button>
       </div>
     </form>

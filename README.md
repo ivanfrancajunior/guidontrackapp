@@ -55,14 +55,14 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ## Regras da Fase 1
 
-- **Cartão = cliente + 1..N O.E.s.** Obrigatórios: cliente, telefone, serviço e pelo menos uma
+- **Serviço = cliente + 1..N O.E.s.** Obrigatórios: cliente, telefone, serviço e pelo menos uma
   O.E. (normalizada em maiúsculas, sem duplicatas).
 - **Estados:** `Em andamento` → `Concluído (ainda na loja)` → `Arquivado`.
   - **Concluir** exige data de finalização + ≥ 1 foto (validado no servidor).
   - **Reabrir** limpa a data (a data antiga fica no histórico).
   - **Arquivar** é manual, com motivo opcional; **Desarquivar** volta para Concluído se ainda tem
     data + foto, senão Em andamento.
-  - **Retirada parcial** só registra um evento no histórico (nota opcional); o cartão continua na
+  - **Retirada parcial** só registra um evento no histórico (nota opcional); o serviço continua na
     loja.
 - **Prazo de 90 dias** contado da Data de finalização: 0–30 verde, 31–89 âmbar, ≥ 90 vermelho
   ("prazo vencido"). Filtro **Vencidos** na aba/coluna Concluídos. Nada é arquivado ou notificado
@@ -70,7 +70,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 - **Datas na tela e na digitação em `DD-MM-YYYY`** (máscara `dd-mm-aaaa`); o banco e o cálculo
   usam ISO `YYYY-MM-DD`, no fuso `America/Sao_Paulo`.
 - **Fotos:** redimensionadas no navegador (lado maior 1600 px, JPEG ~0,82), guardadas como BLOB no
-  Turso e servidas por `GET /api/fotos/[id]`. Não é possível remover a última foto de um cartão
+  Turso e servidas por `GET /api/fotos/[id]`. Não é possível remover a última foto de um serviço
   concluído.
 - **Acesso por PIN** (abaixo). Toda escrita passa por `/api`.
 - **Arquivados** ficam fora do quadro (`/`), visíveis apenas em `/arquivados`.
@@ -135,7 +135,7 @@ docs/superpowers/                    design, plano e skills do superpowers
 
 ## Roadmap
 
-- **Fase 1 — tracker da Área de Clientes:** concluída (cartões, O.E.s, fotos, prazo de 90 dias,
+- **Fase 1 — tracker da Área de Clientes:** concluída (serviços, O.E.s, fotos, prazo de 90 dias,
   arquivados, retirada parcial).
 - **Fase 2 — acesso por PIN + deploy:** PIN implementado; falta publicar (Turso + Netlify).
 - **Depois:** ajustes guiados pelo uso real no balcão; lembrete/aviso de vencidos, se fizer sentido.

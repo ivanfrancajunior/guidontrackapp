@@ -43,7 +43,7 @@ export const cardInputSchema = z.object({
     .array(z.string({ error: 'O.E. inválida.' }), { error: 'Informe pelo menos uma O.E.' })
     .transform(limparOes)
     .refine((a) => a.length >= 1, { message: 'Informe pelo menos uma O.E.' })
-    .refine((a) => a.length <= 20, { message: 'Máximo de 20 O.E.s por cartão.' }),
+    .refine((a) => a.length <= 20, { message: 'Máximo de 20 O.E.s por serviço.' }),
   itens: textoOpcional(600, 'Itens/descrição muito longo (máx. 600).'),
   modelo: textoOpcional(80, 'Modelo muito longo (máx. 80).'),
   aro_tala: textoOpcional(40, 'Aro x Tala muito longo (máx. 40).'),

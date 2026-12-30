@@ -79,7 +79,7 @@ function insercaoHistorico(
 
 export async function getCard(db: Client, id: string): Promise<Card> {
   const resultado = await db.execute({ sql: 'SELECT * FROM cards WHERE id = ?', args: [id] });
-  if (resultado.rows.length === 0) throw new AppError('Cartão não encontrado.', 404);
+  if (resultado.rows.length === 0) throw new AppError('Serviço não encontrado.', 404);
 
   const card = mapCardRow(resultado.rows[0] as unknown as Row);
   const [oes, fotos, historico] = await Promise.all([
@@ -230,10 +230,10 @@ export async function concluirCard(
   const dataIso = validar(() => parseDataFinalizacao(rawDataFinalizacao));
   const card = await getCard(db, id);
   if (card.status !== 'em_andamento') {
-    throw new AppError('Só é possível concluir cartões em andamento.', 409);
+    throw new AppError('Só é possível concluir serviços em andamento.', 409);
   }
   if (card.fotos.length === 0) {
-    throw new AppError('Adicione pelo menos uma foto antes de concluir o cartão.', 400);
+    throw new AppError('Adicione pelo menos uma foto antes de concluir o serviço.', 400);
   }
   const agora = now.toISOString();
   await db.batch(
@@ -258,7 +258,7 @@ export async function arquivarCard(
   const motivo = validar(() => parseMotivo(rawMotivo));
   const card = await getCard(db, id);
   if (card.status === 'arquivado') {
-    throw new AppError('Este cartão já está arquivado.', 409);
+    throw new AppError('Este serviço já está arquivado.', 409);
   }
   const agora = now.toISOString();
   await db.batch(
@@ -280,7 +280,7 @@ export async function desarquivarCard(
   now: Date = new Date(),
 ): Promise<Card> {
   const card = await getCard(db, id);
-  if (card.status !== 'arquivado') throw new AppError('Este cartão não está arquivado.', 409);
+  if (card.status !== 'arquivado') throw new AppError('Este serviço não está arquivado.', 409);
 
   const voltaConcluido = Boolean(card.data_finalizacao) && card.fotos.length >= 1;
   const novoStatus: CardStatus = voltaConcluido ? 'concluido' : 'em_andamento';
@@ -311,7 +311,7 @@ export async function reabrirCard(
 ): Promise<Card> {
   const card = await getCard(db, id);
   if (card.status !== 'concluido') {
-    throw new AppError('Só é possível reabrir cartões concluídos.', 409);
+    throw new AppError('Só é possível reabrir serviços concluídos.', 409);
   }
   const agora = now.toISOString();
   const nota = card.data_finalizacao
@@ -340,7 +340,7 @@ export async function registrarRetiradaParcial(
   const card = await getCard(db, id);
   if (card.status !== 'concluido') {
     throw new AppError(
-      'Só é possível registrar retirada parcial em cartões concluídos.',
+      'Só é possível registrar retirada parcial em serviços concluídos.',
       409,
     );
   }

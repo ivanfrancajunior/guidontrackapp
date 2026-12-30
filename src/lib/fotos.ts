@@ -28,7 +28,7 @@ export async function addFoto(
   arquivo: { mime: string; dados: Uint8Array },
   now: Date = new Date(),
 ): Promise<Card> {
-  await getCard(db, cardId); // 404 se o cartão não existir
+  await getCard(db, cardId); // 404 se o serviço não existir
   if (!(MIME_PERMITIDOS as readonly string[]).includes(arquivo.mime)) {
     throw new AppError('Formato de imagem não suportado. Use JPEG, PNG ou WebP.', 400);
   }
@@ -86,7 +86,7 @@ export async function deleteFoto(db: Client, id: string, now: Date = new Date())
       args: [cardId],
     });
     if (Number(total.rows[0].total) <= 1) {
-      throw new AppError('Um cartão concluído precisa de pelo menos uma foto.', 409);
+      throw new AppError('Um serviço concluído precisa de pelo menos uma foto.', 409);
     }
   }
 

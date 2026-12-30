@@ -90,7 +90,7 @@ export function TrackerApp({
   async function reabrirPorArrasto(card: Card) {
     if (
       !window.confirm(
-        `Reabrir o cartão de ${card.cliente}? A data de finalização será limpa e o cartão volta para Em andamento.`,
+        `Reabrir o serviço de ${card.cliente}? A data de finalização será limpa e o serviço volta para Em andamento.`,
       )
     ) {
       return;
@@ -98,7 +98,7 @@ export function TrackerApp({
     try {
       const res = await fetch(`/api/cards/${card.id}/reabrir`, { method: 'POST' });
       const corpo = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(corpo?.error ?? 'Não foi possível reabrir o cartão.');
+      if (!res.ok) throw new Error(corpo?.error ?? 'Não foi possível reabrir o serviço.');
       await recarregar();
     } catch (err) {
       setErroLista(mensagemErro(err));
@@ -137,10 +137,10 @@ export function TrackerApp({
   function renderColuna(status: 'em_andamento' | 'concluido', itens: Card[]) {
     const titulo = status === 'em_andamento' ? 'Em andamento' : 'Concluídos';
     const vazio = status === 'em_andamento'
-      ? 'Nenhum cartão em andamento.'
+      ? 'Nenhum serviço em andamento.'
       : filtroVencidos
-        ? 'Nenhum cartão vencido.'
-        : 'Nenhum cartão concluído na loja.';
+        ? 'Nenhum serviço vencido.'
+        : 'Nenhum serviço concluído na loja.';
     return (
       <section
         aria-label={titulo}
@@ -194,7 +194,7 @@ export function TrackerApp({
   const botaoNovo = (
     <Button onClick={() => setDialogo({ tipo: 'novo' })}>
       <Plus className="h-4 w-4" strokeWidth={1.75} />
-      Novo cartão
+      Novo serviço
     </Button>
   );
 
@@ -212,7 +212,7 @@ export function TrackerApp({
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por cliente, telefone ou O.E."
-            aria-label="Buscar cartões"
+            aria-label="Buscar serviços"
             className="pl-9"
             autoComplete="off"
           />
@@ -248,7 +248,7 @@ export function TrackerApp({
       {/* Abas no mobile */}
       <div
         role="tablist"
-        aria-label="Status dos cartões"
+        aria-label="Status dos serviços"
         className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface p-1 lg:hidden"
       >
         {(
@@ -295,12 +295,12 @@ export function TrackerApp({
         className="fixed bottom-5 right-4 z-20 h-12 rounded-full px-5 shadow-lg shadow-ink/20 sm:hidden"
       >
         <Plus className="h-4 w-4" strokeWidth={1.75} />
-        Novo cartão
+        Novo serviço
       </Button>
 
       {dialogo?.tipo === 'novo' ? (
         <DialogShell
-          titulo="Novo cartão"
+          titulo="Novo serviço"
           subtitulo="Cliente, telefone, serviço e pelo menos uma O.E."
           onClose={fecharDialogo}
         >

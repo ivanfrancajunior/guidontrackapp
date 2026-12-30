@@ -47,7 +47,7 @@ export function CartaoItem({
         {capa ? (
           <img
             src={`/api/fotos/${capa.id}`}
-            alt={`Foto do cartão de ${card.cliente}`}
+            alt={`Foto do serviço de ${card.cliente}`}
             loading="lazy"
             draggable={false}
             className="h-full w-full object-cover"
