@@ -214,7 +214,7 @@ export function CartaoForm({
         />
       </Field>
 
-      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
+      <div className="flex flex-wrap items-center justify-start gap-2 border-t border-line pt-4 sm:justify-end">
         <Button variant="ghost" onClick={onCancel} disabled={enviando}>
           Cancelar
         </Button>

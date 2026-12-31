@@ -63,7 +63,7 @@ export function DialogShell({
             <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </header>
-        <div className="scroll-slim flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="scroll-slim flex-1 overflow-y-auto px-5 pb-24 pt-4 sm:pb-16">{children}</div>
       </div>
     </div>
   );

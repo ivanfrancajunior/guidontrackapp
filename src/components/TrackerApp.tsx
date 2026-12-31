@@ -292,7 +292,7 @@ export function TrackerApp({
       {/* Botão flutuante no mobile */}
       <Button
         onClick={() => setDialogo({ tipo: 'novo' })}
-        className="fixed bottom-5 right-4 z-20 h-12 rounded-full px-5 shadow-lg shadow-ink/20 sm:hidden"
+        className="fixed bottom-5 left-4 z-20 h-12 rounded-full px-5 shadow-lg shadow-ink/20 sm:hidden"
       >
         <Plus className="h-4 w-4" strokeWidth={1.75} />
         Novo serviço
