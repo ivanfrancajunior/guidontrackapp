@@ -21,6 +21,12 @@ describe('busca', () => {
     expect(cartaoCombina(card, '   ')).toBe(true);
   });
 
+  it('casa serviço e modelo sem acento e sem caixa', () => {
+    const completo = { ...card, servico: 'Pintura e polimento', modelo: 'Mavic CXP 22' };
+    expect(cartaoCombina(completo, 'polimento')).toBe(true);
+    expect(cartaoCombina(completo, 'mavic')).toBe(true);
+  });
+
   it('não casa quem não tem relação', () => {
     expect(cartaoCombina(card, 'Mavic')).toBe(false);
   });

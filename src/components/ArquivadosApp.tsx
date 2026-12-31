@@ -46,7 +46,7 @@ export function ArquivadosApp({ initial }: { initial: Card[] }) {
         <Input
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          placeholder="Buscar por cliente, telefone ou O.E."
+          placeholder="Buscar por cliente, telefone, O.E., modelo ou serviço"
           aria-label="Buscar serviços arquivados"
           className="pl-9"
           autoComplete="off"
