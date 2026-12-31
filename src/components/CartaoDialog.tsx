@@ -392,7 +392,9 @@ function DetalheCartao({
         </div>
         <p className="text-xs leading-relaxed text-muted">
           {card.fotos.length === 0
-            ? 'A primeira foto é obrigatória para concluir o serviço.'
+            ? card.status === 'concluido'
+              ? 'Serviço concluído sem foto. Use "Adicionar foto" para anexar a foto do item.'
+              : 'A primeira foto é obrigatória para concluir o serviço.'
             : 'A primeira foto é a principal do serviço.'}
         </p>
       </section>
