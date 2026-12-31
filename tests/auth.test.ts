@@ -51,10 +51,10 @@ describe('sessão assinada (cookie)', () => {
 
 describe('comparação de PIN', () => {
   it('confere PIN igual e recusa diferente ou vazio', async () => {
-    expect(await compararPin('7052', '7052')).toBe(true);
-    expect(await compararPin('7053', '7052')).toBe(false);
-    expect(await compararPin('70520', '7052')).toBe(false);
-    expect(await compararPin('', '7052')).toBe(false);
+    expect(await compararPin('8642', '8642')).toBe(true);
+    expect(await compararPin('8643', '8642')).toBe(false);
+    expect(await compararPin('86420', '8642')).toBe(false);
+    expect(await compararPin('', '8642')).toBe(false);
   });
 });
 

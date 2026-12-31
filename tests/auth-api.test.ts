@@ -6,7 +6,7 @@ import { onRequest } from '@/middleware';
 import { COOKIE_SESSAO, criarTokenSessao, verificarTokenSessao } from '@/lib/auth';
 import { resetarLimites } from '@/lib/rate-limit';
 
-const PIN = '7052';
+const PIN = '8642';
 const SEGREDO = 'segredo-de-teste';
 const envOriginal = { pin: process.env.APP_PIN, segredo: process.env.SESSION_SECRET };
 
